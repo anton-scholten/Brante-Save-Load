@@ -627,6 +627,14 @@ community event sheet (`data/events.json`).
   Dark Times' pop-up. Path
   ID refusal reasons are `Loc.K.Pid*`. Adding a key: give it all 13
   tables.
+- **Other game builds lack the newer language API.** GOG 1.05.1 (six
+  languages) has no `SettingsWindow.GameLanguages`, no `Languages.Zh_Tw`/`Pl`/
+  `Tr` and no `GameManager.ChineseTraditionalMaterial`. A member named in
+  code that the build lacks fails the whole method (`MissingFieldException`,
+  `MissingMethodException`) - the tree did not open. So `GameLanguages` and
+  `StatPanel.LanguageFont`/`CjkLanguage` look these up by name (reflection,
+  `Languages.ToString()`, `Enum.IsDefined`), and without the list the game's
+  own language menu is left alone (GitHub issue 1).
 - **All 14 languages are selectable.** The game ships 14 complete
   translations, but the main menu's settings window (the additive scene
   "Settings", `SettingsWindow._languages`, a serialized list) offers 11:

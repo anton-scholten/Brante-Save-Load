@@ -5220,8 +5220,9 @@ namespace Doorstop
 			{
 				return false;
 			}
-			Languages l = gm.GameSettings.Language;
-			return l == Languages.Ko || l == Languages.Jap || l == Languages.Chin || l == Languages.Zh_Tw;
+			// by name: older builds (GOG 1.05.1) have fewer Languages values
+			string l = gm.GameSettings.Language.ToString();
+			return l == "Ko" || l == "Jap" || l == "Chin" || l == "Zh_Tw";
 		}
 
 		private static TMP_FontAsset LanguageFont(TMP_FontAsset latin)
@@ -5231,15 +5232,25 @@ namespace Doorstop
 			{
 				return latin;
 			}
-			TMP_FontAsset f = null;
-			switch (gm.GameSettings.Language)
-			{
-				case Languages.Ko: f = gm.KoreanMaterial; break;
-				case Languages.Jap: f = gm.JapaneseMaterial; break;
-				case Languages.Chin: f = gm.ChineseMaterial; break;
-				case Languages.Zh_Tw: f = gm.ChineseTraditionalMaterial; break;
-			}
+			string field;
+			TMP_FontAsset f = FontFields.TryGetValue(gm.GameSettings.Language.ToString(), out field)
+				? GameFont(gm, field) : null;
 			return f != null ? f : latin;
+		}
+
+		// The language's font field on GameManager, read by name: GOG 1.05.1
+		// has no ChineseTraditionalMaterial, and naming it in code made the
+		// whole method fail (MissingFieldException) there.
+		private static readonly Dictionary<string, string> FontFields = new Dictionary<string, string>
+		{
+			{ "Ko", "KoreanMaterial" }, { "Jap", "JapaneseMaterial" },
+			{ "Chin", "ChineseMaterial" }, { "Zh_Tw", "ChineseTraditionalMaterial" },
+		};
+
+		private static TMP_FontAsset GameFont(GameManager gm, string field)
+		{
+			System.Reflection.FieldInfo fi = HarmonyLib.AccessTools.Field(typeof(GameManager), field);
+			return fi != null ? fi.GetValue(gm) as TMP_FontAsset : null;
 		}
 
 		private static TextMeshProUGUI WideText(Transform parent, string name, TMP_FontAsset font, float size, FontStyles style)

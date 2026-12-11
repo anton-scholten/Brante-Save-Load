@@ -6847,14 +6847,14 @@ namespace Doorstop
 			ModLog.Info("DEV SHOTS: done, " + ShotLanguages.Length + " in " + dir);
 		}
 
-		private static readonly Dictionary<string, Languages> DevLanguages = new Dictionary<string, Languages>
+		private static readonly Dictionary<string, string> DevLanguages = new Dictionary<string, string>
 		{
-			{ "English", Languages.Eng }, { "Russian", Languages.Rus }, { "Korean", Languages.Ko },
-			{ "Portuguese - Brazil", Languages.Pt_Br }, { "Japanese", Languages.Jap },
-			{ "Chinese (Simplified)", Languages.Chin }, { "Chinese (Traditional)", Languages.Zh_Tw },
-			{ "German", Languages.De }, { "French (France)", Languages.Fr }, { "Italian", Languages.It },
-			{ "Spanish (Spain)", Languages.Es_Es }, { "Spanish (Latin Americas)", Languages.Es_Us },
-			{ "Polish", Languages.Pl }, { "Turkish", Languages.Tr }
+			{ "English", "Eng" }, { "Russian", "Rus" }, { "Korean", "Ko" },
+			{ "Portuguese - Brazil", "Pt_Br" }, { "Japanese", "Jap" },
+			{ "Chinese (Simplified)", "Chin" }, { "Chinese (Traditional)", "Zh_Tw" },
+			{ "German", "De" }, { "French (France)", "Fr" }, { "Italian", "It" },
+			{ "Spanish (Spain)", "Es_Es" }, { "Spanish (Latin Americas)", "Es_Us" },
+			{ "Polish", "Pl" }, { "Turkish", "Tr" }
 		};
 
 		public static void DevPick(string[] picks)
@@ -6892,10 +6892,11 @@ namespace Doorstop
 						I2.Loc.LocalizationManager.SetLanguageAndCode(to, code, false, true);
 						// the game's own setting too: its fonts follow it
 						// (ChangeFontAsset), and the settings menu sets both
-						Languages setting;
-						if (DevLanguages.TryGetValue(to, out setting) && GameManager.Instance != null)
+						string setting;
+						if (DevLanguages.TryGetValue(to, out setting) && GameManager.Instance != null
+							&& Enum.IsDefined(typeof(Languages), setting))
 						{
-							GameManager.Instance.GameSettings.Language = setting;
+							GameManager.Instance.GameSettings.Language = (Languages)Enum.Parse(typeof(Languages), setting);
 						}
 						ModLog.Info("DEV PICK: language " + to + " (" + code + "): '" + Loc.T(Loc.K.ResetPath)
 							+ "', '" + Loc.T(Loc.K.Requires) + "', '" + Loc.T(Loc.K.PidVersion) + "'");
