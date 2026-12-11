@@ -132,6 +132,8 @@ Two tabs appear on top of the book: **save / load** (the arrows) and **tree view
 
 ## Update notes
 
+- **11 Dec 2026:**
+  - Works on older game builds such as GOG 1.05.1 (six languages): the tree no longer fails to open there, and the game's own language menu is left as it is. On Steam nothing changes.
 - **20 Nov 2026:**
   - The tree and save table open much faster.
   - Hovering a choice outlines in amber the stats, people and destinies it requires.
