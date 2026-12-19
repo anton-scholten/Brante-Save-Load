@@ -1,8 +1,8 @@
 # Brante - Save / Load
 
-<img src="Thumbnail.png" alt="thumbnail" width="200" align="right">
+<img src="Thumbnail.png" alt="Sir Brante Save / Load mod logo" width="200" align="right">
 
-A mod for [The Life and Suffering of Sir Brante](https://store.steampowered.com/app/1272160/) that lets you save scum.
+A save / load mod for [The Life and Suffering of Sir Brante](https://store.steampowered.com/app/1272160/) that lets you save scum.
 It also features a "tree view" visual of your playthrough so you can see your mistakes and poor life decisions (in the game, that is).  
 Available in all languages supported by the game + Polish, Turkish, and Traditional Chinese.
 
